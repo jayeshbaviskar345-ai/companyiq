@@ -1,0 +1,11 @@
+order_id,order_date,product,region,units,revenue,profit
+1001,2026-01-15,Analytics Suite,West,12,2400,720
+1002,2026-02-12,Analytics Suite,East,9,1800,540
+1003,2026-03-09,Data Connector,West,15,2250,675
+1004,2026-04-18,Data Connector,South,11,1650,462
+1005,2026-05-22,Insights Pro,North,8,2000,760
+1006,2026-06-14,Insights Pro,East,13,3250,1267.5
+1007,2026-07-03,Analytics Suite,South,10,2000,600
+1008,2026-08-27,Data Connector,North,17,2550,765
+1009,2026-09-16,Insights Pro,West,14,3500,1365
+0010,2026-10-05,Analytics Suite,East,16,3200,960

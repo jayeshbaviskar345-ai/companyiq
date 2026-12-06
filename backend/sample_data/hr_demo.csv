@@ -1,0 +1,11 @@
+employee_id,department,location,hire_date,performance_score,annual_salary,training_hours
+E001,Sales,Mumbai,2022-04-12,4.2,92000,24
+E002,Operations,Pune,2021-08-03,3.8,78000,18
+E003,Finance,Mumbai,2020-02-21,4.5,110000,32
+E004,Human Resources,Nashik,2023-01-15,4.0,72000,20
+E005,Sales,Pune,2022-11-09,3.6,85000,12
+E006,Operations,Mumbai,2019-06-17,4.1,83000,28
+E007,Finance,Pune,2021-12-01,4.4,105000,30
+E008,Human Resources,Mumbai,2020-09-24,3.9,76000,16
+E009,Sales,Nashik,2024-03-18,4.3,68000,22
+E010,Operations,Pune,2023-07-07,3.7,70000,14

@@ -1,0 +1,1 @@
+"""CompanyIQ API application package."""
