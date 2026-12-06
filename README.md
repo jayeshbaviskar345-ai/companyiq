@@ -44,15 +44,15 @@ This keeps results transparent and auditable, and avoids invented figures.
 
 ### Dashboard Overview: KPIs and Trends
 
-<img src="docs/screenshots/overview-1.png" alt="CompanyIQ overview dashboard with KPI cards, revenue over time and revenue by region" width="100%">
+<img src="docs\screenshots\overview-1.png.png" alt="CompanyIQ overview dashboard with KPI cards, revenue over time and revenue by region" width="100%">
 
 ### Profit vs Expenses and Top Products
 
-<img src="docs/screenshots/overview-2.png" alt="Profit versus expenses chart and top-performing products table" width="100%">
+<img src="docs\screenshots\overview-2.png.png" alt="Profit versus expenses chart and top-performing products table" width="100%">
 
 ### Business Signals and Recent Activity
 
-<img src="docs/screenshots/overview-3.png" alt="Business signals and recent activity panels" width="100%">
+<img src="docs\screenshots\overview-3.png.png" alt="Business signals and recent activity panels" width="100%">
 
 > The Overview page shows sample figures for a demo workspace (Luma Living). Datasets uploaded through the backend API drive the real analysis.
 
