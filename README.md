@@ -28,28 +28,6 @@ Backend API (Swagger docs): [https://companyiq.onrender.com/docs](https://compan
 
 ---
 
-## Table of Contents
-
-- [Live Demo](#live-demo)
-- [Screenshots](#screenshots)
-- [Overview](#overview)
-- [Key Features](#key-features)
-- [How It Works](#how-it-works)
-- [Tech Stack](#tech-stack)
-- [Architecture](#architecture)
-- [Live Deployment](#live-deployment)
-- [Getting Started](#getting-started)
-- [Environment Variables](#environment-variables)
-- [API Quick Start](#api-quick-start)
-- [Testing](#testing)
-- [Deployment Guide](#deployment-guide)
-- [Security and Data Handling](#security-and-data-handling)
-- [Known Limitations](#known-limitations)
-- [Roadmap](#roadmap)
-- [Author](#author)
-
----
-
 ## Overview
 
 Business teams often have data but no time to clean it, analyse it, and explain it. **CompanyIQ** closes that gap. Upload a spreadsheet and the platform profiles the data, scores its quality, proposes safe cleaning steps, detects what the columns mean, calculates KPIs, draws charts from the real values, and writes an executive-ready report.
@@ -64,20 +42,19 @@ This keeps results transparent and auditable, and avoids invented figures.
 
 ## Screenshots
 
-<table>
-  <tr>
-    <td align="center"><b>Overview Dashboard</b><br><img src="docs/screenshots/overview.png" alt="Overview dashboard" width="100%"></td>
-    <td align="center"><b>Data Sources</b><br><img src="docs/screenshots/data-sources.png" alt="Data sources page" width="100%"></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Data Quality</b><br><img src="docs/screenshots/data-quality.png" alt="Data quality page" width="100%"></td>
-    <td align="center"><b>Analytics</b><br><img src="docs/screenshots/analytics.png" alt="Analytics page" width="100%"></td>
-  </tr>
-  <tr>
-    <td align="center"><b>AI Analyst</b><br><img src="docs/screenshots/ai-analyst.png" alt="AI Analyst chat" width="100%"></td>
-    <td align="center"><b>Executive Reports</b><br><img src="docs/screenshots/reports.png" alt="Reports page" width="100%"></td>
-  </tr>
-</table>
+### Dashboard Overview: KPIs and Trends
+
+<img src="docs/screenshots/overview-1.png" alt="CompanyIQ overview dashboard with KPI cards, revenue over time and revenue by region" width="100%">
+
+### Profit vs Expenses and Top Products
+
+<img src="docs/screenshots/overview-2.png" alt="Profit versus expenses chart and top-performing products table" width="100%">
+
+### Business Signals and Recent Activity
+
+<img src="docs/screenshots/overview-3.png" alt="Business signals and recent activity panels" width="100%">
+
+> The Overview page shows sample figures for a demo workspace (Luma Living). Datasets uploaded through the backend API drive the real analysis.
 
 ---
 
