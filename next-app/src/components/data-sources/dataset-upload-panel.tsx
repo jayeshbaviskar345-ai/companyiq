@@ -5,6 +5,7 @@ import { AlertCircle, CheckCircle2, CloudOff, FileCheck2, FileSpreadsheet, FileT
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { formatFileSize, type DatasetFileFormat } from "@/lib/dataset-data";
+import { type DatasetMetadata } from "@/lib/ai-analyst";
 
 const MAX_FILE_SIZE_BYTES = 25 * 1_024 * 1_024;
 const LOCAL_INSPECTION_BYTES = 512 * 1_024;
@@ -26,6 +27,7 @@ interface LocalFileSelection {
 
 interface DatasetUploadPanelProps {
   onCancel: () => void;
+  onUploaded: (dataset: DatasetMetadata) => void;
 }
 
 function getFormat(fileName: string): DatasetFileFormat | null {
@@ -33,11 +35,13 @@ function getFormat(fileName: string): DatasetFileFormat | null {
   return extension ? ACCEPTED_EXTENSIONS[extension] ?? null : null;
 }
 
-export function DatasetUploadPanel({ onCancel }: DatasetUploadPanelProps) {
+export function DatasetUploadPanel({ onCancel, onUploaded }: DatasetUploadPanelProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const readerRef = useRef<FileReader | null>(null);
   const [selection, setSelection] = useState<LocalFileSelection | null>(null);
   const [isDragging, setIsDragging] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
   useEffect(() => () => {
     const reader = readerRef.current;
@@ -60,6 +64,33 @@ export function DatasetUploadPanel({ onCancel }: DatasetUploadPanelProps) {
     stopLocalInspection();
     setSelection(null);
     if (inputRef.current) inputRef.current.value = "";
+    setUploadError(null);
+  }
+
+  async function uploadSelection() {
+    if (!selection || selection.state !== "valid" || isUploading) return;
+    setIsUploading(true);
+    setUploadError(null);
+    try {
+      const formData = new FormData();
+      formData.append("file", selection.file);
+      const response = await fetch("/api/companyiq/datasets/upload", {
+        method: "POST",
+        body: formData,
+        cache: "no-store",
+      });
+      const payload = await response.json().catch(() => null);
+      if (!response.ok) {
+        throw new Error(typeof payload?.message === "string" ? payload.message : `Upload failed with status ${response.status}.`);
+      }
+      onUploaded(payload as DatasetMetadata);
+      clearSelection();
+      onCancel();
+    } catch (error) {
+      setUploadError(error instanceof Error ? error.message : "The dataset could not be uploaded.");
+    } finally {
+      setIsUploading(false);
+    }
   }
 
   function selectFile(file: File) {
@@ -193,12 +224,18 @@ export function DatasetUploadPanel({ onCancel }: DatasetUploadPanelProps) {
 
         <div className="flex flex-col gap-3 rounded-lg border border-[#e9edfa] bg-[#f8f9ff] px-3.5 py-3 sm:flex-row sm:items-start">
           <CloudOff aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#526de5]" />
-          <p className="text-[10px] leading-4 text-slate-600"><strong className="font-semibold text-slate-700">Local-only demo.</strong> This checks the filename, file size, and a small sample read by your browser. It does not upload, store, or add the file to your datasets. Server import is not connected.</p>
+          <p className="text-[10px] leading-4 text-slate-600"><strong className="font-semibold text-slate-700">Server upload.</strong> The file is checked in your browser, then sent to the CompanyIQ API for validation, analysis, and dataset storage.</p>
         </div>
+
+        {uploadError && <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-3 text-[10px] leading-4 text-rose-800"><strong className="font-semibold">Upload failed.</strong> {uploadError}</div>}
 
         <div className="flex justify-end gap-2 border-t border-slate-100 pt-4">
           {selection && <Button type="button" variant="outline" size="sm" className="border-slate-200 text-slate-600" onClick={clearSelection}>Remove file</Button>}
           <Button type="button" variant="outline" size="sm" className="border-slate-200" onClick={onCancel}>Cancel</Button>
+          <Button type="button" size="sm" className="bg-[#526de5] hover:bg-[#425bd1]" disabled={!selection || selection.state !== "valid" || isUploading} onClick={uploadSelection}>
+            {isUploading ? <LoaderCircle aria-hidden="true" className="size-3.5 animate-spin" /> : <Upload aria-hidden="true" className="size-3.5" />}
+            {isUploading ? "Uploading…" : "Upload dataset"}
+          </Button>
         </div>
       </div>
     </Card>

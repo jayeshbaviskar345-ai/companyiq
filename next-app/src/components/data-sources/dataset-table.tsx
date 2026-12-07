@@ -21,7 +21,7 @@ export function DatasetTable({ datasets, totalCount, onDelete }: DatasetTablePro
   const [openActionsId, setOpenActionsId] = useState<string | null>(null);
 
   function confirmDelete(dataset: DatasetRecord) {
-    const confirmed = window.confirm(`Delete ${dataset.name} from this sample dataset list? This action cannot be undone.`);
+    const confirmed = window.confirm(`Delete ${dataset.name} from this workspace? This action cannot be undone.`);
     setOpenActionsId(null);
     if (confirmed) onDelete(dataset.id);
   }
@@ -30,7 +30,7 @@ export function DatasetTable({ datasets, totalCount, onDelete }: DatasetTablePro
     <div>
       <div className="flex flex-col gap-1 border-b border-slate-100 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
         <p className="text-[11px] font-medium text-slate-700">{datasets.length === 0 ? "No datasets found" : `Showing ${datasets.length} of ${totalCount} datasets`}</p>
-        <p className="text-[10px] text-slate-400">Sample workspace data · no live connection</p>
+        <p className="text-[10px] text-slate-400">CompanyIQ workspace data</p>
       </div>
 
       {datasets.length === 0 ? (

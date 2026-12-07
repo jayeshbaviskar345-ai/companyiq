@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: companyiq-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: CORS_ORIGINS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DATASET_STORAGE_DIR
+        value: /app/storage/datasets
+      - key: REPORT_STORAGE_DIR
+        value: /app/storage/reports
+      - key: METADATA_DATABASE_PATH
+        value: /app/storage/metadata.sqlite3
+    disk:
+      name: companyiq-storage
+      mountPath: /app/storage
+      sizeGB: 1

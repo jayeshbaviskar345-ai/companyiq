@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import {
   ArrowUp,
   Bot,
@@ -268,8 +269,8 @@ export function AIAnalystPage() {
           <div className="mx-auto max-w-xl px-5 py-14 text-center sm:py-16">
             <div className="mx-auto grid size-12 place-items-center rounded-2xl bg-[#eef1ff] text-[#526de5]"><Database className="size-5" /></div>
             <h3 className="mt-4 text-sm font-semibold text-[#17233d]">No backend datasets yet</h3>
-            <p className="mx-auto mt-2 max-w-md text-xs leading-5 text-slate-500">The Analyst uses datasets stored by the CompanyIQ API. The current Data Sources upload panel is a UI demo and does not create backend datasets. Start by uploading a CSV or Excel file through the documented dataset API, then refresh this page.</p>
-            <code className="mt-4 inline-block rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[10px] text-slate-600">POST /api/v1/datasets/upload</code>
+            <p className="mx-auto mt-2 max-w-md text-xs leading-5 text-slate-500">Upload a CSV or Excel file from Data Sources first. Once the CompanyIQ API has stored it, refresh this page to ask grounded questions about the uploaded data.</p>
+            <Link href="/data-sources" className="mt-4 inline-flex rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[10px] font-medium text-slate-600 hover:border-[#a5b0ee] hover:text-[#435dcc]">Open Data Sources</Link>
           </div>
         </Card>
       )}

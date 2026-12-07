@@ -1,20 +1,49 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowDownWideNarrow, CalendarDays, ChevronDown, Database, FileSpreadsheet, Search, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { DatasetTable } from "@/components/data-sources/dataset-table";
 import { DatasetUploadPanel } from "@/components/data-sources/dataset-upload-panel";
 import { sampleDatasets, type DatasetFileFormat, type DatasetProcessingStatus, type DatasetRecord } from "@/lib/dataset-data";
+import { companyIqFetch, type DatasetListResponse, type DatasetMetadata } from "@/lib/ai-analyst";
+
+function toDatasetRecord(dataset: DatasetMetadata): DatasetRecord {
+  return {
+    id: dataset.dataset_id,
+    name: dataset.original_filename,
+    format: dataset.file_format.toUpperCase() as DatasetFileFormat,
+    sizeBytes: dataset.file_size,
+    uploadedAt: dataset.uploaded_at,
+    rows: dataset.total_rows,
+    columns: dataset.total_columns,
+    status: "ready",
+  };
+}
 
 export function DataSourcesPage() {
   const [datasets, setDatasets] = useState<DatasetRecord[]>(() => [...sampleDatasets]);
+  const [backendConnected, setBackendConnected] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [formatFilter, setFormatFilter] = useState<DatasetFileFormat | "all">("all");
   const [statusFilter, setStatusFilter] = useState<DatasetProcessingStatus | "all">("all");
   const [dateSort, setDateSort] = useState<"newest" | "oldest">("newest");
   const [showUploader, setShowUploader] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    companyIqFetch<DatasetListResponse>("datasets")
+      .then((response) => {
+        if (!active) return;
+        setDatasets(response.items.map(toDatasetRecord));
+        setBackendConnected(true);
+      })
+      .catch(() => {
+        if (active) setBackendConnected(false);
+      });
+    return () => { active = false; };
+  }, []);
 
   const filteredDatasets = useMemo(() => {
     const normalizedSearch = searchTerm.trim().toLowerCase();
@@ -31,7 +60,14 @@ export function DataSourcesPage() {
       });
   }, [datasets, formatFilter, searchTerm, statusFilter, dateSort]);
 
-  function deleteDataset(datasetId: string) {
+  async function deleteDataset(datasetId: string) {
+    if (backendConnected && /^[a-f0-9]{32}$/.test(datasetId)) {
+      try {
+        await companyIqFetch<void>(`datasets/${datasetId}`, { method: "DELETE" });
+      } catch {
+        return;
+      }
+    }
     setDatasets((current) => current.filter((dataset) => dataset.id !== datasetId));
   }
 
@@ -54,7 +90,13 @@ export function DataSourcesPage() {
 
       {showUploader && (
         <div id="dataset-upload-panel">
-          <DatasetUploadPanel onCancel={() => setShowUploader(false)} />
+          <DatasetUploadPanel
+            onCancel={() => setShowUploader(false)}
+            onUploaded={(dataset) => {
+              setBackendConnected(true);
+              setDatasets((current) => [toDatasetRecord(dataset), ...current.filter((item) => item.id !== dataset.dataset_id)]);
+            }}
+          />
         </div>
       )}
 
@@ -65,7 +107,7 @@ export function DataSourcesPage() {
               <h3 className="text-sm font-semibold tracking-[-0.015em] text-[#17233d]">Workspace datasets</h3>
               <p className="mt-1 text-[10px] text-slate-500">Review source files, processing state, and sample records.</p>
             </div>
-            <span className="text-[10px] text-slate-400">{datasets.length} total <span className="mx-1">·</span> Updated Nov 30, 2026</span>
+            <span className="text-[10px] text-slate-400">{datasets.length} total <span className="mx-1">·</span> {backendConnected ? "Connected to CompanyIQ API" : "Sample preview"}</span>
           </div>
 
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-[minmax(220px,1.5fr)_minmax(135px,0.8fr)_minmax(155px,0.9fr)_minmax(155px,0.9fr)]">
@@ -107,7 +149,7 @@ export function DataSourcesPage() {
         <DatasetTable datasets={filteredDatasets} totalCount={datasets.length} onDelete={deleteDataset} />
       </Card>
 
-      <p className="px-1 text-[10px] text-slate-400">Sample dataset metadata is shown for illustration. Uploaded files are not persisted in this frontend-only demo.</p>
+      <p className="px-1 text-[10px] text-slate-400">{backendConnected ? "Datasets are loaded from the CompanyIQ API. Uploads are validated and analyzed by FastAPI." : "The API is not connected yet, so sample metadata is shown until the backend is deployed."}</p>
     </div>
   );
 }

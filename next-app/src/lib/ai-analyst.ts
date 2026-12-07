@@ -15,6 +15,16 @@ export interface DatasetListResponse {
   total: number;
 }
 
+export interface DatasetPreviewResponse {
+  metadata: DatasetMetadata;
+  column_names: string[];
+  data_types: Record<string, string>;
+  rows: Array<Record<string, unknown>>;
+  limit: number;
+  offset: number;
+  returned_rows: number;
+}
+
 export interface GroundedText {
   text: string;
   evidence_ids: string[];
