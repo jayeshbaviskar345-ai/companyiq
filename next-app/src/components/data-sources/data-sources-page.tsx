@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { DatasetTable } from "@/components/data-sources/dataset-table";
 import { DatasetUploadPanel } from "@/components/data-sources/dataset-upload-panel";
-import { sampleDatasets, type DatasetFileFormat, type DatasetProcessingStatus, type DatasetRecord } from "@/lib/dataset-data";
+import { type DatasetFileFormat, type DatasetProcessingStatus, type DatasetRecord } from "@/lib/dataset-data";
 import { companyIqFetch, type DatasetListResponse, type DatasetMetadata } from "@/lib/ai-analyst";
 
 function toDatasetRecord(dataset: DatasetMetadata): DatasetRecord {
@@ -23,7 +23,7 @@ function toDatasetRecord(dataset: DatasetMetadata): DatasetRecord {
 }
 
 export function DataSourcesPage() {
-  const [datasets, setDatasets] = useState<DatasetRecord[]>(() => [...sampleDatasets]);
+  const [datasets, setDatasets] = useState<DatasetRecord[]>([]);
   const [backendConnected, setBackendConnected] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [formatFilter, setFormatFilter] = useState<DatasetFileFormat | "all">("all");
@@ -105,9 +105,9 @@ export function DataSourcesPage() {
           <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-center">
             <div>
               <h3 className="text-sm font-semibold tracking-[-0.015em] text-[#17233d]">Workspace datasets</h3>
-              <p className="mt-1 text-[10px] text-slate-500">Review source files, processing state, and sample records.</p>
+              <p className="mt-1 text-[10px] text-slate-500">Review uploaded files, processing state, and source records.</p>
             </div>
-            <span className="text-[10px] text-slate-400">{datasets.length} total <span className="mx-1">·</span> {backendConnected ? "Connected to CompanyIQ API" : "Sample preview"}</span>
+            <span className="text-[10px] text-slate-400">{datasets.length} total <span className="mx-1">·</span> {backendConnected ? "Connected to CompanyIQ API" : "Connecting to CompanyIQ API"}</span>
           </div>
 
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-[minmax(220px,1.5fr)_minmax(135px,0.8fr)_minmax(155px,0.9fr)_minmax(155px,0.9fr)]">
@@ -149,7 +149,7 @@ export function DataSourcesPage() {
         <DatasetTable datasets={filteredDatasets} totalCount={datasets.length} onDelete={deleteDataset} />
       </Card>
 
-      <p className="px-1 text-[10px] text-slate-400">{backendConnected ? "Datasets are loaded from the CompanyIQ API. Uploads are validated and analyzed by FastAPI." : "The API is not connected yet, so sample metadata is shown until the backend is deployed."}</p>
+      <p className="px-1 text-[10px] text-slate-400">{backendConnected ? "Datasets are loaded from the CompanyIQ API. Uploads are validated and analyzed by FastAPI." : "The API is not connected. No sample datasets are shown."}</p>
     </div>
   );
 }

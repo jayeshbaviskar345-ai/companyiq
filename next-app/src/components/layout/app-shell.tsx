@@ -78,8 +78,8 @@ export function AppShell({ children }: AppShellProps) {
           <div className={cn("flex items-center gap-3 rounded-xl border border-slate-200/80 bg-slate-50/80 px-3 py-2.5", collapsed && "md:justify-center md:px-0")}>
             <div className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#e9edff] text-[11px] font-semibold text-[#485fcd]">LL</div>
             <div className={cn("min-w-0 flex-1", collapsed && "md:hidden")}>
-              <p className="truncate text-xs font-semibold text-slate-800">Luma Living</p>
-              <p className="mt-0.5 truncate text-[10px] text-slate-500">Growth workspace</p>
+              <p className="truncate text-xs font-semibold text-slate-800">CompanyIQ Workspace</p>
+              <p className="mt-0.5 truncate text-[10px] text-slate-500">Live data workspace</p>
             </div>
             <span className={cn("text-slate-400", collapsed && "md:hidden")}><ChevronDown className="size-3.5" /></span>
           </div>
@@ -159,11 +159,11 @@ export function AppShell({ children }: AppShellProps) {
             <div className="relative">
               <Button variant="ghost" size="sm" className="h-9 gap-2 px-2.5 text-xs text-slate-600" onClick={() => toggleMenu("workspace")} aria-expanded={openMenu === "workspace"}>
                 <span className="grid size-5 place-items-center rounded bg-[#eef1ff] text-[9px] font-bold text-[#526de5]">LL</span>
-                <span className="hidden md:inline">Luma Living</span><ChevronDown className="size-3.5 text-slate-400" />
+                <span className="hidden md:inline">CompanyIQ Workspace</span><ChevronDown className="size-3.5 text-slate-400" />
               </Button>
               {openMenu === "workspace" && <MenuPanel className="right-0 w-56">
                 <p className="px-3 pb-2 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">Your workspaces</p>
-                <MenuRow label="Luma Living" detail="Current workspace" selected />
+                <MenuRow label="CompanyIQ Workspace" detail="Current workspace" selected />
                 <Link href="/data-sources" onClick={() => setOpenMenu(null)} className="block rounded-lg px-3 py-2 text-xs font-medium text-[#526de5] transition hover:bg-[#f5f6ff]">Manage datasets</Link>
               </MenuPanel>}
             </div>
